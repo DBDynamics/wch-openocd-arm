@@ -709,14 +709,14 @@ AM_CONDITIONAL([HLADAPTER_ICDI], [test "x$enable_ti_icdi" != "xno"])
 AM_CONDITIONAL([HLADAPTER_NULINK], [test "x$enable_nulink" != "xno"])
 
 AS_IF([test "x$enable_jlink" != "xno"], [
-  AS_IF([test "x$use_internal_libjaylink" = "xyes"], [
-    AS_IF([test -f "$srcdir/src/jtag/drivers/libjaylink/configure.ac"], [
-      AX_CONFIG_SUBDIR_OPTION([src/jtag/drivers/libjaylink],
-		[--enable-subproject-build])
-    ], [
-      AC_MSG_ERROR([Internal libjaylink not found, run either 'git submodule init' and 'git submodule update' or disable internal libjaylink with --disable-internal-libjaylink.])
-    ])
-  ])
+  dnl AS_IF([test "x$use_internal_libjaylink" = "xyes"], [
+  dnl   AS_IF([test -f "$srcdir/src/jtag/drivers/libjaylink/configure.ac"], [
+  dnl     AX_CONFIG_SUBDIR_OPTION([src/jtag/drivers/libjaylink],
+  dnl 		[--enable-subproject-build])
+  dnl   ], [
+  dnl     AC_MSG_ERROR([Internal libjaylink not found, run either 'git submodule init' and 'git submodule update' or disable internal libjaylink with --disable-internal-libjaylink.])
+  dnl   ])
+  dnl ])
 ])
 
 # Presto needs the bitq module

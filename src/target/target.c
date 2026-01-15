@@ -5230,9 +5230,8 @@ static int target_jim_set_reg(Jim_Interp *interp, int argc,
 	}
 
 	int tmp;
-	Jim_Obj **dict = Jim_DictPairs(interp, argv[1], &tmp);
-
-	if (!dict)
+	Jim_Obj **dict;
+	if (Jim_DictPairs(interp, argv[1], &dict, &tmp) != JIM_OK)
 		return JIM_ERR;
 
 	const unsigned int length = tmp;
